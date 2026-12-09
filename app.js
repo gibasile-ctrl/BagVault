@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 let bags = [], editIndex = -1, activeView = "dashboard";
-const fields = ["brand","series","colorway","year","speed","break_in","stamp_type","value","status","notes"];
+const fields = ["brand","series","colorway","year","speed","break_in","stamp_type","status","notes"];
 function parseCSV(text) {
   const rows=[]; let row=[],field="",quoted=false;
   for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(quoted&&c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(field);field="";}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(field);if(row.some(v=>v!==""))rows.push(row);row=[];field="";}else field+=c;}
@@ -11,12 +11,12 @@ function persist(){localStorage.setItem("bagvault",JSON.stringify(bags));}
 function money(n){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function counts(){return bags.reduce((a,b)=>{const s=String(b.status||"").trim();a[s]=(a[s]||0)+1;return a;},{})}
-function bagCard(b,i){return `<article class="bag-item"><div class="bag-thumb"><span>${escapeHTML((b.brand||"B").slice(0,1))}</span><i></i></div><div class="bag-info"><span class="item-brand">${escapeHTML(b.brand)}</span><strong>${escapeHTML(b.series)}</strong><div class="meta">${[b.colorway,b.year,b.speed&&"Speed "+b.speed,b.stamp_type].filter(Boolean).map(escapeHTML).join(" · ")}</div>${b.value?`<div class="item-value">${money(Number(b.value)||0)}</div>`:""}</div><div class="bag-side"><span class="badge status-${escapeHTML(String(b.status).toLowerCase().replace(/[^a-z]+/g,"-"))}">${escapeHTML(b.status)}</span><div class="actions"><button type="button" onclick="editBag(${i})">Edit</button><button type="button" class="delete-btn" onclick="deleteBag(${i})">Delete</button></div></div></article>`;}
+function bagCard(b,i){return `<article class="bag-item"><div class="bag-thumb"><span>${escapeHTML((b.brand||"B").slice(0,1))}</span><i></i></div><div class="bag-info"><span class="item-brand">${escapeHTML(b.brand)}</span><strong>${escapeHTML(b.series)}</strong><div class="meta">${[b.colorway,b.year,b.speed&&"Speed "+b.speed,b.stamp_type].filter(Boolean).map(escapeHTML).join(" · ")}</div></div><div class="bag-side"><span class="badge status-${escapeHTML(String(b.status).toLowerCase().replace(/[^a-z]+/g,"-"))}">${escapeHTML(b.status)}</span><div class="actions"><button type="button" onclick="editBag(${i})">Edit</button><button type="button" class="delete-btn" onclick="deleteBag(${i})">Delete</button></div></div></article>`;}
 function renderDashboard(){
- const c=counts(), totalValue=bags.reduce((s,b)=>s+(Number(b.value)||0),0), owned=c.Owned||0, sale=c["For Sale"]||0, sold=c.Sold||0;
+ const c=counts(), owned=c.Owned||0, sale=c["For Sale"]||0, sold=c.Sold||0;
  $("stats").innerHTML=[[bags.length,"TOTAL BAGS","In your vault","total"],[owned,"OWNED","In your collection","owned"],[sale,"FOR SALE","Active listings","sale"],[sold,"SOLD","Completed sales","sold"]].map(([v,l,n,k])=>`<article class="stat-card stat-${k}"><span>${l}</span><strong>${v}</strong><small>${n}</small><b class="stat-watermark">${k==="total"?"BV":k==="owned"?"▦":k==="sale"?"↗":"✓"}</b></article>`).join("");
- $("totalValue").textContent=money(totalValue);$("valueNote").textContent="Sum of recorded values only · not a market valuation";
- $("ownedValue").textContent=owned+" bags";$("saleValue").textContent=sale+" bags";$("soldValue").textContent=sold+" bags";
+ const uniqueCount=key=>new Set(bags.map(b=>String(b[key]||"").trim()).filter(Boolean)).size;
+ $("brandCount").textContent=uniqueCount("brand");$("styleCount").textContent=uniqueCount("series");$("stampCount").textContent=uniqueCount("stamp_type");
  const total=bags.length||1;
  $("statusBreakdown").innerHTML=[["Owned",owned,"#00D1B2"],["For Sale",sale,"#2962FF"],["Sold",sold,"#8A2BE2"],["Discarded",c.Discarded||0,"#687080"]].map(([label,n,color])=>`<div class="break-row"><div><span>${label}</span><strong>${n}</strong></div><div class="break-track"><i style="width:${n/total*100}%;background:${color}"></i></div></div>`).join("");
  $("recentList").innerHTML=bags.slice(-4).reverse().map(b=>bagCard(b,bags.indexOf(b))).join("")||'<p class="empty">Your newest bags will show up here.</p>';
