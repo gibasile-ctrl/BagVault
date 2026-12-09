@@ -1,35 +1,49 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#10151f">
 <title>Bag Vault</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<header><h1>🎯 Bag Vault</h1><div id="stats">Loading inventory…</div></header>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brandmark"><span class="brand-icon">BV</span><div><strong>BAG VAULT</strong><small>YOUR CORNHOLE COLLECTION</small></div></div>
+  <span class="live-pill"><i></i> COLLECTION TRACKER</span>
+</header>
 <main class="wrap">
-<section class="card">
-<h2 id="formTitle">Add Bag</h2>
-<div class="formgrid">
-<input id="brand" placeholder="Brand">
-<input id="series" placeholder="Bag name / series">
-<input id="colorway" placeholder="Colorway">
-<input id="year" placeholder="Year">
-<input id="speed" placeholder="Speed (5/8)">
-<input id="break_in" placeholder="Break-in">
-<input id="stamp_type" placeholder="Stamp (ACL / ACO)">
-<input id="value" type="number" step="0.01" placeholder="Value">
-<select id="status"><option>Owned</option><option>For Sale</option><option>Sold</option><option>Discarded</option></select>
-</div>
-<textarea id="notes" placeholder="Notes"></textarea>
-<button id="saveBtn" type="button">Save Bag</button>
-</section>
-<section class="card">
-<div class="toolbar">
-<input id="search" placeholder="Search collection…">
-<select id="filterStatus"><option value="">All statuses</option><option value="Owned">Owned</option><option value="For Sale">For Sale</option><option value="Sold">Sold</option><option value="Discarded">Discarded</option></select>
-</div>
-<div id="list"></div>
-</section>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">THE COLLECTION ROOM</p><h1>Every bag.<br><em>In its place.</em></h1><p class="hero-sub">Track your collection, manage listings, and keep your bag vault organized.</p></div>
+    <div class="hero-mark" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="target">BV</div></div>
+  </section>
+  <section class="stats-grid" id="stats" aria-live="polite"><div class="stat-card"><span>COLLECTION</span><strong>Loading…</strong></div></section>
+  <section class="workspace">
+    <section class="card form-card">
+      <div class="section-heading"><div><p class="eyebrow">COLLECTION MANAGEMENT</p><h2 id="formTitle">Add a bag</h2></div><span class="section-icon">＋</span></div>
+      <div class="formgrid">
+        <label>Brand<input id="brand" placeholder="e.g. Brotherhood"></label>
+        <label>Bag name / series<input id="series" placeholder="e.g. Guardian XR"></label>
+        <label>Colorway<input id="colorway" placeholder="Colorway"></label>
+        <label>Year<input id="year" placeholder="2026"></label>
+        <label>Speed<input id="speed" placeholder="5 / 9"></label>
+        <label>Break-in<input id="break_in" placeholder="Vinegar, toss sauce…"></label>
+        <label>Stamp type<input id="stamp_type" placeholder="ACL / ACO / Other"></label>
+        <label>Estimated value<input id="value" type="number" step="0.01" placeholder="0.00"></label>
+        <label>Status<select id="status"><option>Owned</option><option>For Sale</option><option>Sold</option><option>Discarded</option></select></label>
+      </div>
+      <label class="notes-label">Notes<textarea id="notes" placeholder="Add any details about this set…"></textarea></label>
+      <button class="primary-btn" id="saveBtn" type="button"><span>＋</span> Save bag to collection</button>
+    </section>
+    <section class="card inventory-card">
+      <div class="section-heading inventory-heading"><div><p class="eyebrow">YOUR LINEUP</p><h2>Bag collection</h2></div><span class="collection-tag">INVENTORY</span></div>
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="search" placeholder="Search brand, bag, colorway…"></label>
+        <select id="filterStatus" aria-label="Filter by status"><option value="">All statuses</option><option value="Owned">Owned</option><option value="For Sale">For Sale</option><option value="Sold">Sold</option><option value="Discarded">Discarded</option></select>
+      </div>
+      <div id="list" class="bag-list"></div>
+    </section>
+  </section>
+  <footer> BAG VAULT <span>·</span> BUILT FOR THE LOVE OF THE GAME</footer>
 </main>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script>
+</body></html>
