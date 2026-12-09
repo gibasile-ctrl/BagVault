@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00e0c2"/><stop offset=".48" stop-color="#087dff"/><stop offset="1" stop-color="#a000ee"/></linearGradient><linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bfae"/><stop offset=".48" stop-color="#0755a9"/><stop offset="1" stop-color="#31104a"/></linearGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(20 30) rotate(-7 220 150)" filter="url(#glow)"><path d="M62 28 Q46 30 39 52 L14 272 Q10 309 43 315 L397 331 Q432 332 438 298 L469 65 Q474 27 438 23 L91 10 Q69 8 62 28Z" fill="url(#g)"/><path d="M70 39 Q57 40 52 58 L29 268 Q25 295 49 300 L391 316 Q414 317 419 291 L449 68 Q453 43 430 40 L93 25 Q76 24 70 39Z" fill="url(#bag)" stroke="#07101c" stroke-width="7"/><path d="M75 49 Q65 50 61 65 L40 265 Q37 284 54 287 L386 303 Q402 304 406 285 L435 72 Q438 55 422 53 L96 38 Q81 37 75 49Z" fill="none" stroke="url(#g)" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/><path d="M85 130 L310 75 Q324 72 321 88 L304 126 L111 173 Q94 177 104 164Z" fill="url(#g)"/><path d="M70 193 L318 133 Q334 129 328 146 L310 183 L91 231 Q75 235 83 219Z" fill="url(#g)"/><path d="M57 251 L304 190 Q320 186 314 203 L296 240 L77 286 Q61 290 68 274Z" fill="url(#g)"/></g><g font-family="Arial,Helvetica,sans-serif" font-style="italic" font-weight="900"><text x="525" y="132" font-size="118" fill="#f7f8ff" letter-spacing="5">BAG</text><text x="500" y="260" font-size="148" fill="url(#g)" letter-spacing="-2">VAULT</text></g><path d="M510 286 H1160" stroke="url(#g)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/><text x="525" y="337" font-family="Arial,Helvetica,sans-serif" font-size="29" font-style="italic" letter-spacing="6" fill="#f7f8ff">YOUR COLLECTION.</text><text x="930" y="337" font-family="Arial,Helvetica,sans-serif" font-size="29" font-style="italic" font-weight="bold" letter-spacing="5" fill="#a020ef">ORGANIZED.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 700" role="img" aria-labelledby="title desc">
+<title id="title">Bag Vault</title><desc id="desc">A stitched cornhole bag with teal, blue and purple speed streaks beside the Bag Vault wordmark and tagline.</desc>
+<defs>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00f0d0"/><stop offset=".48" stop-color="#087cff"/><stop offset="1" stop-color="#bd00ff"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b22"/><stop offset=".48" stop-color="#071226"/><stop offset="1" stop-color="#190923"/></linearGradient>
+ <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00e5c8"/><stop offset=".48" stop-color="#087dff"/><stop offset="1" stop-color="#c000f5"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#aeb4c2"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .6 0 0 0 0 .8 0 0 0 .18 0"/></filter>
+</defs>
+<g transform="translate(42 42) rotate(-7 340 300)">
+ <path d="M145 35 Q93 37 80 92 L15 510 Q5 572 65 586 L600 630 Q664 635 678 570 L744 105 Q753 43 689 34 L202 5 Q158 1 145 35Z" fill="url(#edge)" filter="url(#glow)"/>
+ <path d="M155 55 Q117 56 107 101 L48 500 Q40 548 83 557 L588 600 Q635 604 646 556 L710 113 Q717 67 671 60 L205 29 Q169 26 155 55Z" fill="url(#cloth)" stroke="#06101c" stroke-width="12"/>
+ <path d="M160 76 Q131 76 124 111 L68 493 Q62 528 94 535 L579 576 Q614 580 622 544 L684 121 Q690 88 656 83 L207 49 Q176 47 160 76Z" fill="none" stroke="url(#edge)" stroke-width="10" stroke-dasharray="4 24" stroke-linecap="round"/>
+ <path d="M125 175 L515 80 Q548 72 540 105 L513 161 L167 255 Q139 263 151 231Z" fill="url(#word)" filter="url(#glow)"/>
+ <path d="M100 292 L533 184 Q565 176 554 211 L528 266 L136 373 Q108 380 119 348Z" fill="url(#word)"/>
+ <path d="M76 410 L514 300 Q546 292 535 327 L509 382 L111 491 Q83 498 94 466Z" fill="url(#word)"/>
+ <path d="M155 55 Q117 56 107 101 L48 500 Q40 548 83 557 L588 600 Q635 604 646 556 L710 113 Q717 67 671 60 L205 29 Q169 26 155 55Z" fill="#fff" opacity=".12" filter="url(#grain)"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-style="italic" font-weight="900">
+ <text x="825" y="260" font-size="220" letter-spacing="8" fill="url(#silver)">BAG</text>
+ <text x="785" y="475" font-size="275" letter-spacing="-5" fill="url(#word)">VAULT</text>
+</g>
+<path d="M800 535 Q1300 520 2120 535" stroke="url(#word)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+<text x="830" y="635" font-family="Arial,Helvetica,sans-serif" font-size="60" font-style="italic" font-weight="700" letter-spacing="12" fill="#f5f7fb">YOUR COLLECTION.</text>
+<text x="1495" y="635" font-family="Arial,Helvetica,sans-serif" font-size="60" font-style="italic" font-weight="900" letter-spacing="10" fill="#bd00f5">ORGANIZED.</text>
+</svg>
