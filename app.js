@@ -36,14 +36,19 @@ function render() {
     (!filter || b.status === filter) &&
     Object.values(b).join(" ").toLowerCase().includes(q));
   const counts = bags.reduce((a,b) => (a[b.status]=(a[b.status]||0)+1,a), {});
-  $("stats").textContent = `${bags.length} Sets • ${counts.Owned||0} Owned • ${counts["For Sale"]||0} For Sale • ${counts.Sold||0} Sold`;
+  $("stats").innerHTML = [
+    ["TOTAL SETS", bags.length, "in your vault"],
+    ["OWNED", counts.Owned || 0, "in collection"],
+    ["FOR SALE", counts["For Sale"] || 0, "active listings"],
+    ["SOLD", counts.Sold || 0, "moved on"]
+  ].map(([label, value, note], i) => `<div class="stat-card"><span>${label}</span><strong>${value}</strong><small>${note}</small><b class="stat-number">0${i+1}</b></div>`).join("");
   $("list").innerHTML = visible.map(b => `
     <article class="item">
-      <div class="itemhead"><strong>${escapeHTML(b.brand)} · ${escapeHTML(b.series)}</strong><span class="badge">${escapeHTML(b.status)}</span></div>
-      <div class="meta">${[b.colorway,b.year,b.speed && "Speed "+b.speed,b.break_in && "Break-in: "+b.break_in,b.stamp_type].filter(Boolean).map(escapeHTML).join(" · ")}</div>
-      ${b.value ? `<div class="meta">Value: $${escapeHTML(b.value)}</div>` : ""}
-      ${b.notes ? `<p class="meta">${escapeHTML(b.notes)}</p>` : ""}
-      <div class="actions"><button type="button" onclick="editBag(${b._index})">Edit</button><button type="button" onclick="deleteBag(${b._index})">Delete</button></div>
+      <div class="itemhead"><div><span class="item-brand">${escapeHTML(b.brand)}</span><strong>${escapeHTML(b.series)}</strong></div><span class="badge status-${escapeHTML(String(b.status).toLowerCase().replace(/[^a-z]+/g,"-"))}">${escapeHTML(b.status)}</span></div>
+      <div class="meta">${[b.colorway,b.year,b.speed && "Speed "+b.speed,b.break_in && "Break-in: "+b.break_in,b.stamp_type].filter(Boolean).map(escapeHTML).join(" <span>·</span> ")}</div>
+      ${b.value ? `<div class="value-line">EST. VALUE <strong>${escapeHTML(b.value)}</strong></div>` : ""}
+      ${b.notes ? `<p class="meta note-text">${escapeHTML(b.notes)}</p>` : ""}
+      <div class="actions"><button type="button" onclick="editBag(${b._index})">Edit details</button><button type="button" class="delete-btn" onclick="deleteBag(${b._index})">Delete</button></div>
     </article>`).join("") || "<p>No matching bags.</p>";
 }
 function escapeHTML(value) {
