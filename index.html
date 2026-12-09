@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0D0D0D"><title>Bag Vault</title>
-<link rel="icon" type="image/svg+xml" href="bag-vault-icon.svg?v=bag3"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css?v=20261208-5">
+<link rel="icon" type="image/svg+xml" href="bag-vault-icon.svg?v=bag3"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css?v=20261208-6">
 </head><body>
 <header class="topbar">
   <button class="brandmark" type="button" data-view="dashboard" aria-label="Bag Vault dashboard">
@@ -15,7 +15,7 @@
     <div class="welcome-row"><div><p class="eyebrow">YOUR COLLECTION HQ</p><h1>Your vault.<br><span>All in one place.</span></h1><p class="subhead">A home for every set in your cornhole collection.</p></div><div class="hero-emblem"><img src="bag-vault-icon.svg?v=bag3" alt=""></div></div>
     <div class="stats-grid" id="stats"></div>
     <div class="dashboard-grid">
-      <section class="panel value-panel"><div class="panel-head"><div><p class="eyebrow">COLLECTION SNAPSHOT</p><h2>Recorded bag value</h2></div><span class="panel-icon">$</span></div><div class="big-value" id="totalValue">$0.00</div><p class="muted" id="valueNote">Based on values recorded for your bags</p><div class="value-rule"><span></span></div><div class="snapshot-row"><div><small>OWNED</small><strong id="ownedValue">0 bags</strong></div><div><small>FOR SALE</small><strong id="saleValue">0 bags</strong></div><div><small>SOLD</small><strong id="soldValue">0 bags</strong></div></div></section>
+      <section class="panel value-panel"><div class="panel-head"><div><p class="eyebrow">COLLECTION DETAILS</p><h2>What's in your vault</h2></div><span class="panel-icon">✦</span></div><div class="detail-metrics"><div><strong id="brandCount">0</strong><small>BRANDS</small></div><div><strong id="styleCount">0</strong><small>BAG STYLES</small></div><div><strong id="stampCount">0</strong><small>STAMP TYPES</small></div></div><p class="muted">A quick look at the variety in your collection.</p></section>
       <section class="panel status-panel"><div class="panel-head"><div><p class="eyebrow">COLLECTION MIX</p><h2>Where things stand</h2></div><span class="panel-icon">◈</span></div><div id="statusBreakdown" class="status-breakdown"></div></section>
       <section class="panel recent-panel"><div class="panel-head"><div><p class="eyebrow">LATEST IN YOUR VAULT</p><h2>Recently added</h2></div><button class="text-link" data-view="collection" type="button">View collection ↗</button></div><div id="recentList" class="recent-list"></div></section>
       <section class="panel quick-panel"><div class="panel-head"><div><p class="eyebrow">SHORTCUTS</p><h2>Quick actions</h2></div></div><button class="quick-action" id="quickAdd" type="button"><span class="qa-icon">＋</span><span><strong>Add a bag</strong><small>Grow your collection</small></span><b>↗</b></button><button class="quick-action" data-view="for-sale" type="button"><span class="qa-icon">↗</span><span><strong>Manage listings</strong><small>See bags you have for sale</small></span><b>↗</b></button><button class="quick-action" data-view="sales" type="button"><span class="qa-icon">✓</span><span><strong>Sales history</strong><small>Look back at sold bags</small></span><b>↗</b></button></section>
@@ -39,7 +39,7 @@
       <label>Brand<input id="brand" placeholder="e.g. Brotherhood"></label><label>Bag name / series<input id="series" placeholder="e.g. Guardian XR"></label>
       <label>Colorway<input id="colorway" placeholder="Colorway"></label><label>Year<input id="year" placeholder="2026"></label>
       <label>Speed<input id="speed" placeholder="5 / 9"></label><label>Break-in<input id="break_in" placeholder="Vinegar, toss sauce…"></label>
-      <label>Stamp type<input id="stamp_type" placeholder="ACL / ACO / Other"></label><label>Recorded value<input id="value" type="number" step="0.01" placeholder="0.00"></label>
+      <label>Stamp type<input id="stamp_type" placeholder="ACL / ACO / Other"></label>
       <label>Status<select id="status"><option>Owned</option><option>For Sale</option><option>Sold</option><option>Discarded</option></select></label>
     </div>
     <label class="notes-label">Notes<textarea id="notes" placeholder="Add any details about this set…"></textarea></label>
@@ -53,4 +53,4 @@
   <button class="nav-item" data-view="for-sale" type="button"><span>↗</span><small>For Sale</small></button>
   <button class="nav-item" data-view="sales" type="button"><span>◷</span><small>Sales</small></button>
 </nav>
-<script src="app.js?v=20261208-5"></script></body></html>
+<script src="app.js?v=20261208-6"></script></body></html>
