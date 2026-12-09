@@ -23,6 +23,7 @@ function renderDashboard(){
 }
 function renderLists(){
  const q=$("search").value.toLowerCase(), filter=$("filterStatus").value;
+ const clear=$("clearFilters");if(clear)clear.hidden=!(q.trim()||filter);
  const matches=bags.map((b,i)=>({...b,_index:i})).filter(b=>(!filter||b.status===filter)&&Object.values(b).join(" ").toLowerCase().includes(q));
  $("list").innerHTML=matches.map(b=>bagCard(b,b._index)).join("")||'<p class="empty">No matching bags. Try changing your search or filter.</p>';
  const sale=bags.map((b,i)=>({...b,_index:i})).filter(b=>b.status==="For Sale");
@@ -37,7 +38,7 @@ function closeForm(){$("formPanel").hidden=true;editIndex=-1;}
 function editBag(i){showView("collection");openForm(i);}
 function deleteBag(i){if(confirm("Delete this bag from your inventory?")){bags.splice(i,1);persist();render();}}
 $("saveBtn").addEventListener("click",()=>{const b={};fields.forEach(id=>b[id]=$(id).value.trim());if(!b.brand||!b.series){alert("Please enter a brand and bag name.");return;}if(editIndex>=0)bags[editIndex]={...bags[editIndex],...b};else bags.push({id:Date.now(),...b});persist();closeForm();render();showView("collection");});
-$("search").addEventListener("input",renderLists);$("filterStatus").addEventListener("change",renderLists);
+$("search").addEventListener("input",renderLists);$("filterStatus").addEventListener("change",renderLists);$("clearFilters").addEventListener("click",()=>{$("search").value="";$("filterStatus").value="";renderLists();$("search").focus();});
 document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.view)));
 ["topAdd","quickAdd","collectionAdd","saleAdd"].forEach(id=>$(id).addEventListener("click",()=>openForm()));
 $("closeForm").addEventListener("click",closeForm);
