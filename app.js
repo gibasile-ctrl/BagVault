@@ -31,8 +31,8 @@ function clearForm() {
 }
 function render() {
   const q = $("search").value.toLowerCase();
-  const filter = $("filterStatus").value;
-  const visible = bags.map((b, i) => ({...b, _index:i})).filter(b =>
+  const filter = String($("filterStatus").value || "").trim();
+  const visible = bags.map((b, i) => ({...b, _index:i, status:String(b.status || "").trim()})).filter(b =>
     (!filter || b.status === filter) &&
     Object.values(b).join(" ").toLowerCase().includes(q));
   const counts = bags.reduce((a,b) => (a[b.status]=(a[b.status]||0)+1,a), {});
@@ -67,6 +67,7 @@ $("saveBtn").addEventListener("click", () => {
 });
 $("search").addEventListener("input", render);
 $("filterStatus").addEventListener("change", render);
+$("filterStatus").addEventListener("input", render);
 
 async function init() {
   const saved = localStorage.getItem("bagvault");
